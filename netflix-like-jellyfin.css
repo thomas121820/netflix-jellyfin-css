@@ -1,0 +1,283 @@
+/*
+ * Netflix-inspired dark theme for Jellyfin
+ * Paste into Dashboard > General > Branding > Custom CSS.
+ * Designed as a visual skin; Jellyfin's own accent color can be customized separately.
+ */
+
+:root {
+  --nf-red: #e50914;
+  --nf-red-hover: #f6121d;
+  --nf-bg: #090909;
+  --nf-surface: #181818;
+  --nf-surface-raised: #232323;
+  --nf-text: #f5f5f1;
+  --nf-muted: #b3b3b3;
+  --nf-radius: 5px;
+}
+
+html,
+body,
+.backgroundContainer,
+.mainAnimatedPages,
+.page,
+.emby-tab-button-container {
+  background-color: var(--nf-bg);
+  color: var(--nf-text);
+}
+
+body {
+  background-image: radial-gradient(ellipse at 50% -30%, #252020 0, var(--nf-bg) 58%);
+}
+
+/* Top navigation */
+.skinHeader,
+.headerTop,
+.headerTabs {
+  background: linear-gradient(180deg, rgba(0, 0, 0, .94), rgba(0, 0, 0, .68)) !important;
+  color: var(--nf-text);
+  box-shadow: none;
+}
+
+.skinHeader.semiTransparent,
+.skinHeader.osdHeader {
+  background: rgba(9, 9, 9, .82) !important;
+  backdrop-filter: blur(14px);
+}
+
+.headerButton,
+.emby-tab-button,
+.navMenuOption {
+  color: var(--nf-text) !important;
+  transition: color .18s ease, background-color .18s ease;
+}
+
+.emby-tab-button:hover,
+.headerButton:hover,
+.navMenuOption:hover {
+  color: var(--nf-red-hover) !important;
+}
+
+.emby-tab-button.emby-tab-button-active {
+  color: #fff !important;
+  font-weight: 700;
+}
+
+.emby-tab-button.emby-tab-button-active::after {
+  background: var(--nf-red) !important;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+}
+
+/* Side menu and surfaces */
+.mainDrawer,
+.mainDrawer-scrollContainer,
+.dialog,
+.formDialog,
+.actionSheet,
+.paperList,
+.cardBox-bottompadded,
+.listItem {
+  background-color: var(--nf-surface) !important;
+  color: var(--nf-text);
+}
+
+.mainDrawer {
+  border-right: 1px solid rgba(255, 255, 255, .08);
+}
+
+.navMenuOption:hover,
+.listItem:hover,
+.listItem:focus {
+  background-color: var(--nf-surface-raised) !important;
+}
+
+/* Buttons, tabs, and links */
+.emby-button,
+.raised,
+.button-submit,
+.emby-tab-button-active {
+  border-radius: var(--nf-radius);
+}
+
+.emby-button:not(.emby-button-focusscale),
+.emby-button.show-focus:focus {
+  transition: transform .16s ease, filter .16s ease, background-color .16s ease;
+}
+
+.button-submit,
+.emby-button-submit,
+.emby-button[is="emby-button"].button-submit {
+  background: var(--nf-red) !important;
+  color: #fff !important;
+}
+
+.button-submit:hover,
+.emby-button-submit:hover {
+  background: var(--nf-red-hover) !important;
+  filter: brightness(1.06);
+}
+
+.emby-button:focus-visible,
+.emby-tab-button:focus-visible,
+.card:focus-visible {
+  outline: 2px solid var(--nf-red) !important;
+  outline-offset: 3px;
+}
+
+a,
+.button-link,
+.emby-collapsible-button {
+  color: var(--nf-text);
+}
+
+a:hover,
+.button-link:hover {
+  color: var(--nf-red-hover);
+}
+
+/* Media rows and posters */
+.sectionTitle,
+.sectionTitle-cards,
+.sectionTitle-cards h2,
+.sectionTitleText,
+.itemName,
+.cardText,
+.cardText-secondary {
+  color: var(--nf-text) !important;
+}
+
+.sectionTitle {
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.card,
+.cardBox {
+  border-radius: var(--nf-radius);
+}
+
+.cardImageContainer,
+.cardContent,
+.cardOverlayContainer,
+.cardScalable {
+  border-radius: var(--nf-radius);
+  overflow: hidden;
+}
+
+.cardImage {
+  transition: transform .28s ease, filter .28s ease;
+}
+
+.card:hover .cardImage,
+.card:focus .cardImage {
+  transform: scale(1.045);
+  filter: brightness(1.08);
+}
+
+.cardOverlayContainer {
+  background: linear-gradient(0deg, rgba(0, 0, 0, .9), transparent 58%);
+}
+
+.cardIndicators,
+.playedIndicator,
+.itemProgressBarForeground,
+.mdl-slider-background-lower {
+  background-color: var(--nf-red) !important;
+}
+
+.itemProgressBar {
+  background: rgba(255, 255, 255, .3);
+}
+
+/* Detail pages and hero backdrops */
+.itemBackdrop {
+  filter: brightness(.72);
+}
+
+.detailPagePrimaryContainer {
+  background: linear-gradient(0deg, var(--nf-bg) 5%, rgba(9, 9, 9, .75) 55%, transparent 100%);
+}
+
+.detailPageSecondaryContainer,
+.detailPageContent {
+  color: var(--nf-text);
+}
+
+.itemMiscInfo,
+.secondaryText,
+.fieldDescription,
+.cardText-secondary,
+.listItemBodyText {
+  color: var(--nf-muted) !important;
+}
+
+/* Search, forms, and dialogs */
+.emby-input,
+.emby-textarea,
+.emby-select,
+.emby-select-withcolor,
+.selectLabel,
+.inputLabel {
+  background-color: #252525 !important;
+  color: var(--nf-text) !important;
+  border-color: #454545 !important;
+  border-radius: var(--nf-radius);
+}
+
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select:focus {
+  border-color: var(--nf-red) !important;
+  box-shadow: 0 0 0 1px var(--nf-red);
+}
+
+.dialog,
+.formDialog,
+.actionSheet {
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 8px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, .65);
+}
+
+/* Player controls */
+.videoOsdBottom,
+.videoOsdTop,
+.osdControls,
+.osdHeader {
+  background: linear-gradient(0deg, rgba(0, 0, 0, .88), transparent) !important;
+}
+
+.mdl-slider-background-lower,
+.mdl-slider::-moz-range-progress {
+  background: var(--nf-red) !important;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--nf-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #454545;
+  border: 2px solid var(--nf-bg);
+  border-radius: 9px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #686868;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
